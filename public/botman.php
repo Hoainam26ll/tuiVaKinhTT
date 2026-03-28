@@ -82,7 +82,7 @@ function saveMessage($pdo, $conv_id, $role, $content) {
     }
 }
 
-$apiKey = 'AIzaSyAn5-2n9IU1SVfdWJ91jEDq07Wwy-Xucfc';
+$apiKey = '';// Thay bằng API key của bạn
 
 $botman->hears('liệt kê|bán gì|shop có gì|tất cả sản phẩm', function (BotMan $bot) {
     
