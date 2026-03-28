@@ -1,0 +1,10 @@
+/vendor
+PHPMailer-master
+*.log
+*.sql
+/images
+/uploads
+composer.lock
+composer.phar
+composer
+composer.bat

@@ -1,0 +1,173 @@
+/* =========================================
+   DreamBag Front CSS - FIXED LAYOUT
+   ========================================= */
+
+/* ---------- 1. BASE & VARIABLES ---------- */
+:root {
+  --card-bd: #eef0f2;
+  --muted: #6c757d;
+  --shade: #f8f9fb;
+  --chip: #f1f3f5;
+  --chip-bd: #e9ecef;
+  --primary: #0d6efd;
+}
+
+body {
+  background: #ffffff;
+  /* Ngăn thanh cuộn ngang nếu có phần tử nào chớm ra ngoài */
+  overflow-x: hidden; 
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.line-through {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+/* ---------- 2. HERO SECTION (BANNER CHÍNH) ---------- */
+
+.page-hero {
+  background: linear-gradient(100deg, #f8fbff, #ffffff);
+  border-bottom: 1px solid #eef2f6;
+  position: relative;
+  padding-top: 2rem;
+  /* Tăng padding đáy để chứa dấu chấm slider mà không đè nội dung */
+  padding-bottom: 4rem; 
+  margin-bottom: 0;
+}
+
+.page-hero .title { font-weight: 700; letter-spacing: .2px; }
+.page-hero .sub { max-width: 520px; }
+.btn-main-hero { padding: .6rem 1.4rem; border-radius: 999px; }
+
+
+/* ---------- 4. CARD SẢN PHẨM (CARD DESIGN) ---------- */
+
+.card.product-item {
+  transition: box-shadow .25s, transform .25s;
+  border: 1px solid var(--card-bd);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  height: 100%; /* Đảm bảo các card cao bằng nhau */
+}
+
+.card.product-item:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  /* Giới hạn 1 dòng, có dấu ... */
+  white-space: nowrap; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.5rem;
+}
+
+.product-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.product-thumb img {
+  width: 100%; height: 100%;
+  object-fit: contain; /* Đảm bảo ảnh hiện đủ, không bị cắt */
+  padding: 1rem;       /* Padding trong ảnh để ảnh không sát viền */
+  display: block;
+  transition: transform .3s;
+}
+
+.card.product-item:hover .product-thumb img {
+  transform: scale(1.05);
+}
+
+/* Badges */
+.sale-badge { position: absolute; top: 10px; left: 10px; z-index: 2; }
+.stock-badge { position: absolute; top: 10px; right: 10px; z-index: 2; }
+
+/* Pills & Swatches */
+.pill {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .15rem .5rem; border-radius: 999px;
+  font-size: .75rem; background: var(--chip); border: 1px solid var(--chip-bd);
+}
+.swatch {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.1); display: inline-block;
+}
+
+
+/* ---------- 5. THƯƠNG HIỆU (BRAND STRIP) ---------- */
+
+.brand-strip {
+  background: #fff; border-block: 1px solid #f1f3f5;
+}
+.brand-card {
+  border-radius: 999px; border: 1px solid #e9ecef; padding: .4rem .9rem;
+  display: flex; align-items: center; gap: .45rem; background: #fff;
+  transition: 0.2s; height: 100%;
+}
+.brand-card:hover {
+  transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.05);
+  border-color: #dee2e6;
+}
+.brand-logo {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #f5f5f5; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden;
+}
+.brand-logo img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+
+/* ---------- 6. ƯU ĐIỂM & HỖ TRỢ ---------- */
+
+.icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #eef2ff; display: flex; align-items: center; justify-content: center;
+  color: var(--primary); flex-shrink: 0;
+}
+
+.support-section { background: #f8f9fb; border-top: 1px solid #e9ecef; }
+.support-card {
+  border-radius: 16px; border: 1px solid #e9ecef; padding: 1.25rem;
+  background: #ffffff; height: 100%;
+}
+.support-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+.support-card p { font-size: .85rem; color: #6c757d; margin-bottom: .75rem; }
+.support-card ul { font-size: .85rem; padding-left: 1.2rem; margin-bottom: .5rem; }
+.support-tag {
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .25rem .75rem; border-radius: 999px;
+  background: #e9ecef; font-size: .8rem; color: #495057;
+}
+.support-link { font-size: .85rem; text-decoration: none; font-weight: 500; }
+
+
+/* ---------- 7. TOOLBAR & FILTER (TRANG DANH SÁCH) ---------- */
+.toolbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid #f1f3f5; }
+.chip { padding: .35rem .65rem; border-radius: 999px; border: 1px solid var(--chip-bd); background: var(--chip); font-size: .85rem; cursor: pointer; }
+.chip.active, .chip:hover { border-color: #0d6efd33; background: #f4f8ff; color: var(--primary); }
+.offcanvas-header { border-bottom: 1px dashed #e9ecef; }
+.filter-group { margin-bottom: 1rem; }
+.color-select { display: flex; flex-direction: column; gap: .35rem; max-height: 230px; overflow: auto; padding: .5rem; border: 1px solid #e9ecef; border-radius: .5rem; }
+.color-item { display: flex; align-items: center; gap: .55rem; padding: .25rem .35rem; border-radius: .45rem; cursor: pointer; }
+.color-item:hover { background: #f8f9fb; }
+.color-item.active { outline: 1px solid var(--primary); background: #f4f8ff; }
+.price-inline { display: flex; gap: .5rem; }
+.price-inline input { max-width: 140px; }
+.empty { background: var(--shade); border: 1px dashed #e9ecef; border-radius: 12px; padding: 2rem; text-align: center; }

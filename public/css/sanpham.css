@@ -1,0 +1,514 @@
+/* =========================================
+   DreamBag Front CSS
+   Áp dụng cho: index.php, indextui.php, indexkinh.php, sanpham.php
+   ========================================= */
+
+/* ---------- BASE ---------- */
+:root {
+  --card-bd: #eef0f2;
+  --muted: #6c757d;
+  --shade: #f8f9fb;
+  --chip: #f1f3f5;
+  --chip-bd: #e9ecef;
+}
+
+body {
+  background: #fff;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+/* ---------- HERO CHUNG (TRANG CHỦ / TÚI / KÍNH / LIST SP) ---------- */
+
+.page-hero {
+  background: linear-gradient(100deg, #f8fbff, #ffffff);
+  border-bottom: 1px solid #eef2f6;
+  position: relative;
+  overflow: hidden;          /* QUAN TRỌNG: không cho phần nào tràn xuống section dưới */
+  padding-top: 1.75rem;
+  padding-bottom: 2.75rem;   /* chừa đủ chỗ cho indicators + bóng ảnh */
+  margin-bottom: 0;          /* để section dưới tự control bằng margin riêng */
+}
+
+.page-hero .title {
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.page-hero .sub {
+  max-width: 520px;
+}
+
+/* Nút lớn trong hero */
+.btn-main-hero {
+  padding: .6rem 1.4rem;
+  border-radius: 999px;
+}
+
+/* Nếu trang Túi muốn nền ấm hơn */
+.page-hero.hero-tui {
+  background: linear-gradient(100deg, #fff9f5, #ffffff);
+}
+
+/* Nếu trang Kính muốn cảm giác “cool” hơn */
+.page-hero.hero-kinh {
+  background: linear-gradient(100deg, #f3f8ff, #ffffff);
+}
+
+/* ---------- HERO CAROUSEL (TRANG CHỦ + TÚI + KÍNH) ---------- */
+/* Dùng chung cho:
+   - #heroCarousel       (index.php)
+   - #heroCarouselTui    (indextui.php)
+   - #heroCarouselKinh   (indexkinh.php)
+*/
+
+.page-hero #heroCarousel,
+.page-hero #heroCarouselTui,
+.page-hero #heroCarouselKinh {
+  position: relative;
+}
+
+/* Đẩy nội dung hero lên 1 chút, để chấm tròn không đè chữ */
+.page-hero #heroCarousel .carousel-inner,
+.page-hero #heroCarouselTui .carousel-inner,
+.page-hero #heroCarouselKinh .carousel-inner {
+  padding-bottom: 1.5rem;
+}
+
+/* Nút điều hướng trái/phải (hero) */
+#heroCarousel .carousel-control-prev,
+#heroCarousel .carousel-control-next,
+#heroCarouselTui .carousel-control-prev,
+#heroCarouselTui .carousel-control-next,
+#heroCarouselKinh .carousel-control-prev,
+#heroCarouselKinh .carousel-control-next {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, .95);
+  border: 1px solid #dee2e6;
+}
+
+#heroCarousel .carousel-control-prev,
+#heroCarouselTui .carousel-control-prev,
+#heroCarouselKinh .carousel-control-prev {
+  left: 0.75rem;
+}
+
+#heroCarousel .carousel-control-next,
+#heroCarouselTui .carousel-control-next,
+#heroCarouselKinh .carousel-control-next {
+  right: 0.75rem;
+}
+
+#heroCarousel .carousel-control-prev:hover,
+#heroCarousel .carousel-control-next:hover,
+#heroCarouselTui .carousel-control-prev:hover,
+#heroCarouselTui .carousel-control-next:hover,
+#heroCarouselKinh .carousel-control-prev:hover,
+#heroCarouselKinh .carousel-control-next:hover {
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+#heroCarousel .carousel-control-prev i,
+#heroCarousel .carousel-control-next i,
+#heroCarouselTui .carousel-control-prev i,
+#heroCarouselTui .carousel-control-next i,
+#heroCarouselKinh .carousel-control-prev i,
+#heroCarouselKinh .carousel-control-next i {
+  color: #212529;
+}
+
+#heroCarousel .carousel-control-prev:hover i,
+#heroCarousel .carousel-control-next:hover i,
+#heroCarouselTui .carousel-control-prev:hover i,
+#heroCarouselTui .carousel-control-next:hover i,
+#heroCarouselKinh .carousel-control-prev:hover i,
+#heroCarouselKinh .carousel-control-next:hover i {
+  color: #fff;
+}
+
+/* Chấm tròn hero: STATIC -> KHÔNG đè section dưới */
+#heroCarousel .carousel-indicators,
+#heroCarouselTui .carousel-indicators,
+#heroCarouselKinh .carousel-indicators {
+  position: static;        /* bỏ absolute của Bootstrap */
+  margin-top: 0.75rem;
+  bottom: auto;
+}
+
+#heroCarousel .carousel-indicators [data-bs-target],
+#heroCarouselTui .carousel-indicators [data-bs-target],
+#heroCarouselKinh .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ced4da;
+}
+
+#heroCarousel .carousel-indicators .active,
+#heroCarouselTui .carousel-indicators .active,
+#heroCarouselKinh .carousel-indicators .active {
+  background: #0d6efd;
+}
+
+/* Mobile: hero gọn hơn */
+@media (max-width: 767.98px) {
+  .page-hero {
+    padding-top: 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  #heroCarousel .carousel-control-prev,
+  #heroCarousel .carousel-control-next,
+  #heroCarouselTui .carousel-control-prev,
+  #heroCarouselTui .carousel-control-next,
+  #heroCarouselKinh .carousel-control-prev,
+  #heroCarouselKinh .carousel-control-next {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* ---------- TOOLBAR & FILTER (LIST SẢN PHẨM) ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.chip {
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  border: 1px solid var(--chip-bd);
+  background: var(--chip);
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.chip.active,
+.chip:hover {
+  border-color: #0d6efd33;
+  background: #f4f8ff;
+}
+
+/* Offcanvas filter */
+.offcanvas-header {
+  border-bottom: 1px dashed #e9ecef;
+}
+
+.filter-group {
+  margin-bottom: 1rem;
+}
+
+.filter-label {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: .35rem;
+}
+
+/* Màu sắc */
+.color-select {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  max-height: 230px;
+  overflow: auto;
+  padding: .5rem .75rem;
+  border: 1px solid #e9ecef;
+  border-radius: .5rem;
+  background: #fff;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  user-select: none;
+  padding: .25rem .35rem;
+  border-radius: .45rem;
+  transition: background .15s;
+}
+
+.color-item:hover {
+  background: #f8f9fb;
+}
+
+.color-item.active {
+  outline: 2px solid #0d6efd30;
+  background: #f4f8ff;
+}
+
+/* Khoảng giá inline */
+.price-inline {
+  display: flex;
+  gap: .5rem;
+}
+
+.price-inline input {
+  max-width: 140px;
+}
+
+/* ---------- CARD SẢN PHẨM + SLIDER SẢN PHẨM MỚI ---------- */
+
+.card.product-item {
+  transition: box-shadow .25s, transform .25s;
+  border: 1px solid var(--card-bd);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card.product-item:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 2.4em;
+}
+
+/* Hình sản phẩm vuông */
+.product-thumb {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s, filter .3s;
+}
+
+.card.product-item:hover .product-thumb img {
+  transform: scale(1.04);
+  filter: saturate(1.05);
+}
+
+/* Badge giảm giá & trạng thái */
+.sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.stock-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.line-through {
+  text-decoration: line-through;
+  opacity: .75;
+}
+
+/* Pill thông tin (danh mục, màu, giới tính, KM...) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  background: var(--chip);
+  border: 1px solid var(--chip-bd);
+}
+
+/* Chấm màu */
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .15);
+  flex: 0 0 14px;
+}
+
+/* Slider sản phẩm mới: chừa chỗ hai bên cho nút */
+#productCarousel .carousel-inner {
+  padding: 0 2.5rem;
+}
+
+/* Nút điều hướng trái/phải (slider sản phẩm) */
+#productCarousel .carousel-control-prev,
+#productCarousel .carousel-control-next {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, .95);
+  border: 1px solid #dee2e6;
+}
+
+#productCarousel .carousel-control-prev {
+  left: 0;
+}
+
+#productCarousel .carousel-control-next {
+  right: 0;
+}
+
+#productCarousel .carousel-control-prev:hover,
+#productCarousel .carousel-control-next:hover {
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+#productCarousel .carousel-control-prev i,
+#productCarousel .carousel-control-next i {
+  color: #212529;
+}
+
+#productCarousel .carousel-control-prev:hover i,
+#productCarousel .carousel-control-next:hover i {
+  color: #fff;
+}
+
+/* Chấm tròn slider sản phẩm nằm dưới, không đè card */
+#productCarousel .carousel-indicators {
+  position: static;
+  margin-top: 0.75rem;
+}
+
+#productCarousel .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ced4da;
+}
+
+#productCarousel .carousel-indicators .active {
+  background: #0d6efd;
+}
+
+/* ---------- THƯƠNG HIỆU ĐỐI TÁC (BRAND) ---------- */
+
+.brand-strip {
+  background: #fff;
+  border-top: 1px solid #f1f3f5;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.brand-card {
+  border-radius: 999px;
+  border: 1px solid #e9ecef;
+  padding: .4rem .9rem;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  background: #ffffff;
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+  height: 100%;
+}
+
+.brand-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .04);
+  border-color: #dee2e6;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- HỖ TRỢ & CHÍNH SÁCH (KHÁCH HÀNG YÊN TÂM MUA) ---------- */
+
+.support-section {
+  background: #f8f9fb;
+  border-top: 1px solid #e9ecef;
+}
+
+.support-card {
+  border-radius: 16px;
+  border: 1px solid #e9ecef;
+  padding: 1rem 1.1rem;
+  background: #ffffff;
+  height: 100%;
+}
+
+.support-card h3 {
+  font-size: .95rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+
+.support-card p {
+  font-size: .8rem;
+  color: #6c757d;
+  margin-bottom: .6rem;
+}
+
+.support-card ul {
+  font-size: .8rem;
+  padding-left: 1.1rem;
+  margin-bottom: .4rem;
+}
+
+.support-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: #f1f3f5;
+  font-size: .75rem;
+  color: #6c757d;
+}
+
+.support-link {
+  font-size: .8rem;
+  text-decoration: none;
+}
+
+/* ---------- EMPTY STATE, PAGINATION CHUNG ---------- */
+
+.empty {
+  background: var(--shade);
+  border: 1px dashed #e9ecef;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.pagination .page-link {
+  border-radius: 8px;
+  margin: 0 .125rem;
+}
